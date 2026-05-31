@@ -11,6 +11,8 @@ interface HistoricoAvance {
   fecha: Date | string
   porcentajeFat:            number | string
   porcentajeManguerasFat:   number | string
+  porcentajeTendidoFat:     number | string
+  porcentajeConectadoFat:   number | string
   porcentajeSenalesFat:     number | string
   porcentajePruebasFat:     number | string
   porcentajeSat:            number | string
@@ -76,6 +78,8 @@ export default function AvanceChart({ historico, codigo }: Props) {
     fecha:          fmtFecha(h.fecha).short,
     "AvanceFAT":    n(h.porcentajeFat),
     "ManguerasFAT": n(h.porcentajeManguerasFat),
+    "TendidoFAT":   n(h.porcentajeTendidoFat),
+    "ConectadoFAT": n(h.porcentajeConectadoFat),
     "SeñalesFAT":   n(h.porcentajeSenalesFat),
     "PruebasFAT":   n(h.porcentajePruebasFat),
   }))
@@ -99,12 +103,14 @@ export default function AvanceChart({ historico, codigo }: Props) {
   // ── Config por pestaña ─────────────────────────────────────────────────────
   const config = {
     FAT: {
-      cols:      ["% Mangueras FAT", "% Señales FAT", "% Pruebas FAT", "% Total FAT"],
-      rows:      sorted.map((h) => [p2(h.porcentajeManguerasFat), p2(h.porcentajeSenalesFat), p2(h.porcentajePruebasFat), p2(h.porcentajeFat)]),
+      cols:      ["% Tendido FAT", "% Conectado FAT", "% Mangueras FAT", "% Señales FAT", "% Pruebas FAT", "% Total FAT"],
+      rows:      sorted.map((h) => [p2(h.porcentajeTendidoFat), p2(h.porcentajeConectadoFat), p2(h.porcentajeManguerasFat), p2(h.porcentajeSenalesFat), p2(h.porcentajePruebasFat), p2(h.porcentajeFat)]),
       chartData: fatData,
       lines: [
         { key: "AvanceFAT",    color: "#3B82F6", width: 2 },
         { key: "ManguerasFAT", color: "#1E3A8A", width: 2 },
+        { key: "TendidoFAT",   color: "#14B8A6", width: 2 },
+        { key: "ConectadoFAT", color: "#F59E0B", width: 2 },
         { key: "SeñalesFAT",   color: "#EA580C", width: 2 },
         { key: "PruebasFAT",   color: "#7C3AED", width: 2 },
       ],
