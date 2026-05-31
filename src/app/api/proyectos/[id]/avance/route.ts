@@ -23,18 +23,21 @@ export async function POST(req: NextRequest, { params }: Params) {
 
   const registro = await db.historicoAvance.create({
     data: {
-      proyectoId:             id,
-      fecha:                  new Date(body.fecha),
-      porcentajeFat:          n(body.porcentajeFat),
-      porcentajePruebasFat:   n(body.porcentajePruebasFat),
-      porcentajeSenalesFat:   n(body.porcentajeSenalesFat),
-      porcentajeManguerasFat: n(body.porcentajeManguerasFat),
-      porcentajeSat:          n(body.porcentajeSat),
-      porcentajePruebasSat:   n(body.porcentajePruebasSat),
-      porcentajeSenalesSat:   n(body.porcentajeSenalesSat),
-      porcentajeManguerasSat: n(body.porcentajeManguerasSat),
-      porcentajeTotal:        n(body.porcentajeTotal),
-      createdBy:              email,
+      proyectoId:               id,
+      fecha:                    new Date(body.fecha),
+      porcentajeFat:            n(body.porcentajeFat),
+      porcentajePruebasFat:     n(body.porcentajePruebasFat),
+      porcentajeSenalesFat:     n(body.porcentajeSenalesFat),
+      porcentajeManguerasFat:   n(body.porcentajeManguerasFat),
+      porcentajeTendidoFat:     n(body.porcentajeTendidoFat),
+      porcentajeConectadoFat:   n(body.porcentajeConectadoFat),
+      porcentajeSat:            n(body.porcentajeSat),
+      porcentajePruebasSat:     n(body.porcentajePruebasSat),
+      porcentajeSenalesSat:     n(body.porcentajeSenalesSat),
+      porcentajeManguerasSat:   n(body.porcentajeManguerasSat),
+      porcentajeManguerasPfSat: n(body.porcentajeManguerasPfSat),
+      porcentajeTotal:          n(body.porcentajeTotal),
+      createdBy:                email,
     },
   })
   return NextResponse.json(registro, { status: 201 })
