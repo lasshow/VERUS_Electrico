@@ -115,6 +115,10 @@ model Manguera {
   tendidoEnOrigen    Boolean?    @map("tendido_en_origen")
   tendidoEnDestino   Boolean?    @map("tendido_en_destino")
   conectadoEnDestino Boolean?    @map("conectado_en_destino")
+  numConexionesPorExtremo Int?   @map("num_conexiones_por_extremo")
+  esInterconexion    Boolean     @default(false) @map("es_interconexion")
+  zona               String?
+  ime                String?
   extra              Json?       @db.JsonB
   revision           Int         @default(0)
   proyecto           Proyecto    @relation(fields: [proyectoId], references: [id], onDelete: Restrict)
